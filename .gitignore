@@ -1,0 +1,28 @@
+# Arduino / PlatformIO build outputs
+*.hex
+*.elf
+build/
+.pio/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+
+# OS & IDE artifacts
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.vscode/
+.idea/
+
+# Internal QA review notes
+qa/
