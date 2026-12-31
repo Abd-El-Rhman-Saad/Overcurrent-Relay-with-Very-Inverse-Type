@@ -121,7 +121,9 @@ The firmware implements a **Two-Cycle Peak-to-Peak Windowing Algorithm**:
 6. **Current Calibration Factor ($K_{\text{cal}}$):** Set by a single-point check against a UT89X DMM; the calibration reading was not recorded and depends on the module gain setting (trimpot position).
    $$I_{\text{RMS}} = V_{\text{RMS}} \times K_{\text{cal}} = V_{\text{RMS}} \times 5.0\quad [\text{A}]$$
 7. **Noise Deadband Threshold:** Low-level EMI and ADC noise are rejected by applying a hard threshold:
-   $$I_{\text{RMS}} = \begin{cases} 0.00\text{ A}, & \text{if } I_{\text{RMS}} < 0.08\text{ A} \\ I_{\text{RMS}}, & \text{if } I_{\text{RMS}} \ge 0.08\text{ A} \end{cases}$$
+   ```math
+   I_{\text{RMS}} = \begin{cases} 0.00\text{ A}, & \text{if } I_{\text{RMS}} < 0.08\text{ A} \\ I_{\text{RMS}}, & \text{if } I_{\text{RMS}} \ge 0.08\text{ A} \end{cases}
+   ```
 
 ### 3.3 Measurement Quantization Resolution
 The quantization step of the 10-bit ADC is $\Delta V = \frac{5.00\text{ V}}{1023} \approx 4.887\text{ mV}$. Translating this through the RMS transformation and calibration constant yields the system current measurement resolution:
@@ -254,7 +256,7 @@ Because the firmware evaluates trip conditions once every loop cycle, the **`0.1
 
 ### 6.2 Component Reference
 
-> *Illustrative catalog images of individual component modules used; see Section 6.1 above for photographs of the physical assembled prototype. Load bank: eight wire-wound ceramic resistors ($4 \times 3\,\Omega$ and $4 \times 4\,\Omega$) combined in series/parallel configurations.*
+> *Illustrative catalog images of individual component modules used; see Section 6.1 above for photographs of the physical assembled prototype. Load bank: eight wire-wound ceramic resistors (4 × 3 Ω and 4 × 4 Ω) combined in series/parallel configurations.*
 
 <p align="center">
   <img src="images/Arduino.jpg" alt="Arduino Uno Development Board" width="240" />
@@ -450,9 +452,9 @@ To compile and flash the firmware using the **Arduino IDE** or **PlatformIO**:
 
 ### 8.2 Step-by-Step Bench Analysis Procedure
 1. **Nominal Load Analysis ($I < I_s$):**
-   * With no load connected (or an external load keeping $I < 0.40\text{ A}$), verify that the LCD indicates `Status: NORMAL`, the Green LED illuminates continuously, and relay contacts remain closed. *(Note: the bench load bank of $4 \times 3\,\Omega + 4 \times 4\,\Omega$ resistors produces only overload currents at $12\text{ V}$—the lowest reachable current, with all eight resistors in series at $28\,\Omega$, is $\approx 0.43\text{ A}$, above the $0.40\text{ A}$ pickup.)*
+   * With no load connected (or an external load keeping I < 0.40 A), verify that the LCD indicates `Status: NORMAL`, the Green LED illuminates continuously, and relay contacts remain closed. *(Note: the bench load bank of 4 × 3 Ω + 4 × 4 Ω resistors produces only overload currents at 12 V—the lowest reachable current, with all eight resistors in series at 28 Ω, is ≈ 0.43 A, above the 0.40 A pickup.)*
 2. **Controlled Overcurrent Testing ($I > I_s$):**
-   * Combine the ceramic power load resistors ($4 \times 3\,\Omega$ and $4 \times 4\,\Omega$) to generate test overload currents above $I_s$ (e.g. $0.60\text{ A}$ at $20\,\Omega$, $0.80\text{ A}$ at $15\,\Omega$, $1.00\text{ A}$ at $12\,\Omega$ at $12\text{ V}$).
+   * Combine the ceramic power load resistors ($4 \times 3\ \Omega$ and $4 \times 4\ \Omega$) to generate test overload currents above $I_s$ (e.g. $0.60\text{ A}$ at $20\ \Omega$, $0.80\text{ A}$ at $15\ \Omega$, $1.00\text{ A}$ at $12\ \Omega$ at $12\text{ V}$).
    * Observe the calculated trip time `t(I)` on the LCD (`Fault! t:...s` — recomputed each loop, not a countdown timer) and verify that mechanical contact opening occurs with the delay varying inversely with the load current.
 3. **Short-transient test (timer-reset behaviour):**
    * Introduce a transient overload and return below $I_s$ prior to the calculated trip time expiration.
@@ -462,7 +464,7 @@ To compile and flash the firmware using the **Arduino IDE** or **PlatformIO**:
    * Verify that the circuit remains locked out indefinitely.
    * Trigger the reset input on `D2` (jumper wire during bench tests; pushbutton on the final presentation) and confirm that nominal load conduction is restored.
 
-> **Operational Note:** During bench testing, the eight load resistors ($4 \times 3\,\Omega$ and $4 \times 4\,\Omega$) were connected in every series/parallel combination the bench allowed, up to the $12\text{ V} / 2\text{ A}$ transformer's rating. In the combinations tested the relay tripped and locked out, with the delay varying inversely with load current, and no incorrect operation was observed in the combinations tested (qualitative observation). Load currents were measured with a UNI-T UT89X digital multimeter; trip times were not formally recorded.
+> **Operational Note:** During bench testing, the eight load resistors ($4 \times 3\ \Omega$ and $4 \times 4\ \Omega$) were connected in every series/parallel combination the bench allowed, up to the $12\text{ V} / 2\text{ A}$ transformer's rating. In the combinations tested the relay tripped and locked out, with the delay varying inversely with load current, and no incorrect operation was observed in the combinations tested (qualitative observation). Load currents were measured with a UNI-T UT89X digital multimeter; trip times were not formally recorded.
 
 ### 8.3 Results Summary (Calculated vs. Measured)
 
