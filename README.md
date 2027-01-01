@@ -121,9 +121,8 @@ The firmware implements a **Two-Cycle Peak-to-Peak Windowing Algorithm**:
 6. **Current Calibration Factor ($K_{\text{cal}}$):** Set by a single-point check against a UT89X DMM; the calibration reading was not recorded and depends on the module gain setting (trimpot position).
    $$I_{\text{RMS}} = V_{\text{RMS}} \times K_{\text{cal}} = V_{\text{RMS}} \times 5.0\quad [\text{A}]$$
 7. **Noise Deadband Threshold:** Low-level EMI and ADC noise are rejected by applying a hard threshold:
-   ```math
-   I_{\text{RMS}} = \begin{cases} 0.00\text{ A}, & \text{if } I_{\text{RMS}} < 0.08\text{ A} \\ I_{\text{RMS}}, & \text{if } I_{\text{RMS}} \ge 0.08\text{ A} \end{cases}
-   ```
+
+$$I_{\text{RMS}} = \begin{cases} 0.00\text{ A}, & \text{if } I_{\text{RMS}} < 0.08\text{ A} \\ I_{\text{RMS}}, & \text{if } I_{\text{RMS}} \ge 0.08\text{ A} \end{cases}$$
 
 ### 3.3 Measurement Quantization Resolution
 The quantization step of the 10-bit ADC is $\Delta V = \frac{5.00\text{ V}}{1023} \approx 4.887\text{ mV}$. Translating this through the RMS transformation and calibration constant yields the system current measurement resolution:
